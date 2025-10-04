@@ -1,0 +1,7 @@
+{
+  "type": "commonjs",
+  "scripts": {
+    "seeder": "ts-node seeder.ts",
+    "dev": "ts-node server.ts"
+  }
+}
