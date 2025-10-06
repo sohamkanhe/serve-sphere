@@ -9,7 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const NgoDetail = () => {
   const { id } = useParams();
@@ -18,6 +19,7 @@ const NgoDetail = () => {
   const [activeTab, setActiveTab] = useState("about");
   const [ngo, setNgo] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedProjectImages, setSelectedProjectImages] = useState<string[]>([]);
 
   useEffect(() => {
     const fetchNgo = async () => {
@@ -156,30 +158,31 @@ const NgoDetail = () => {
                           <CardContent className="p-6">
                             <h3 className="font-semibold text-foreground">{project.name}</h3>
                             <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
-                            <AlertDialog>
-                              <AlertDialogTrigger asChild>
-                                <Button variant="outline">View Images</Button>
-                              </AlertDialogTrigger>
-                              <AlertDialogContent>
-                                <AlertDialogHeader>
-                                  <AlertDialogTitle>{project.name} Images</AlertDialogTitle>
-                                </AlertDialogHeader>
-                                <div className="grid md:grid-cols-2 gap-4">
-                                  {project.images.map((image, imgIndex) => (
-                                    <div key={imgIndex} className="aspect-video rounded-lg overflow-hidden">
-                                      <img 
-                                        src={image} 
-                                        alt={`${project.name} image ${imgIndex + 1}`}
-                                        className="w-full h-full object-cover"
-                                      />
-                                    </div>
-                                  ))}
-                                </div>
-                                <AlertDialogFooter>
-                                  <AlertDialogCancel>Close</AlertDialogCancel>
-                                </AlertDialogFooter>
-                              </AlertDialogContent>
-                            </AlertDialog>
+                            <Dialog>
+                              <DialogTrigger asChild>
+                                <Button variant="outline" onClick={() => setSelectedProjectImages(project.images)}>View Images</Button>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-6xl">
+                                <DialogHeader>
+                                  <DialogTitle>{project.name} Images</DialogTitle>
+                                </DialogHeader>
+                                <Carousel>
+                                  <CarouselContent>
+                                    {selectedProjectImages.map((image, imgIndex) => (
+                                      <CarouselItem key={imgIndex}>
+                                        <img 
+                                          src={image} 
+                                          alt={`${project.name} image ${imgIndex + 1}`}
+                                          className="w-full h-full object-contain"
+                                        />
+                                      </CarouselItem>
+                                    ))}
+                                  </CarouselContent>
+                                  <CarouselPrevious />
+                                  <CarouselNext />
+                                </Carousel>
+                              </DialogContent>
+                            </Dialog>
                           </CardContent>
                         </Card>
                       ))}

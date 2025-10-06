@@ -45,7 +45,7 @@ const DashboardPage = () => {
       setAbout(data.about);
       setProjects(data.projects || []);
       setProfileImage(data.profileImage);
-      setVolunteerFormLink(data.volunteerFormLink);
+      setVolunteerFormLink(data.volunteerFormLink || '');
     }
   }, [data]);
 

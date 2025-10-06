@@ -13,6 +13,7 @@ const Index = () => {
       try {
         const { data } = await axios.get("/api/public");
         setNgos(data);
+        console.log(data);
       } catch (error) {
         console.error("Error fetching NGOs:", error);
       }

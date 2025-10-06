@@ -58,6 +58,7 @@ export const getNgoProfile = async (req: Request, res: Response) => {
 };
 
 export const updateNgoProfile = async (req: Request, res: Response) => {
+  console.log(req.body);
   const ngoId = (req as any).user.id;
   const { name, about, projects, profileImage, volunteerFormLink } = req.body;
 

@@ -51,6 +51,9 @@ const NgoSchema: Schema = new Schema({
   profileImage: {
     type: String,
   },
+  volunteerFormLink: {
+    type: String,
+  },
 }, {
   timestamps: true,
 });

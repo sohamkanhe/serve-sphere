@@ -4,6 +4,7 @@ import Ngo from '../models/Ngo';
 export const getAllNgos = async (req: Request, res: Response) => {
   try {
     const ngos = await Ngo.find({}).select('-password');
+    console.log(ngos);
     res.status(200).json(ngos);
   } catch (error) {
     console.error('Error getting all NGOs:', error);
