@@ -11,15 +11,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useAuth } from "@/contexts/AuthContext";
+import DonationModal from "@/components/DonationModal";
 
 const NgoDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user, token } = useAuth();
   const [activeTab, setActiveTab] = useState("about");
   const [ngo, setNgo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [selectedProjectImages, setSelectedProjectImages] = useState<string[]>([]);
+  const [isDonationModalOpen, setIsDonationModalOpen] = useState(false);
 
   useEffect(() => {
     const fetchNgo = async () => {
@@ -116,9 +120,9 @@ const NgoDetail = () => {
                     <Share2 className="w-4 h-4 mr-2" />
                     Share
                   </Button>
-                  <Button size="sm" className="bg-gradient-hero">
+                  <Button size="sm" className="bg-gradient-hero" onClick={() => setIsDonationModalOpen(true)}>
                     <Heart className="w-4 h-4 mr-2" />
-                    Support Now
+                    Donate
                   </Button>
                 </div>
               </div>
@@ -196,9 +200,9 @@ const NgoDetail = () => {
                 {/* Action Card */}
                 <Card>
                   <CardContent className="p-6 space-y-3">
-                    <Button className="w-full bg-gradient-hero">
+                    <Button className="w-full bg-gradient-hero" onClick={() => setIsDonationModalOpen(true)}>
                       <Heart className="w-4 h-4 mr-2" />
-                      Donate Now
+                      Donate
                     </Button>
                     <Button 
                       variant="outline" 
@@ -216,6 +220,15 @@ const NgoDetail = () => {
           </div>
         </section>
       </main>
+
+      <DonationModal
+        isOpen={isDonationModalOpen}
+        setIsOpen={setIsDonationModalOpen}
+        ngoId={ngo._id}
+        ngoName={ngo.name}
+        token={token}
+        user={user}
+      />
 
       <Footer />
     </div>

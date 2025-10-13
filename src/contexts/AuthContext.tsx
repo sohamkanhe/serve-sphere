@@ -11,21 +11,24 @@ interface GoogleJwtPayload {
   family_name?: string;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
 interface AuthProviderProps {
   children: React.ReactNode;
 }
 
+export const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Check for existing user session
     const storedUser = localStorage.getItem('user');
-    if (storedUser) {
+    const storedToken = localStorage.getItem('token');
+    if (storedUser && storedToken) {
       setUser(JSON.parse(storedUser));
+      setToken(storedToken);
     }
     setIsLoading(false);
   }, []);
@@ -33,31 +36,25 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async (credentialResponse: any) => {
     try {
       const decoded = jwtDecode<GoogleJwtPayload>(credentialResponse.credential);
-      const userData: User = {
-        id: decoded.sub || '',
-        email: decoded.email || '',
-        name: decoded.name || '',
-        picture: decoded.picture,
-        givenName: decoded.given_name,
-        familyName: decoded.family_name,
-      };
       
-      setUser(userData);
-      localStorage.setItem('user', JSON.stringify(userData));
-
       // Send user data to the backend
       try {
-        await fetch('http://localhost:5000/api/auth/google', {
+        const response = await fetch('http://localhost:5000/api/auth/google', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            googleId: userData.id,
-            email: userData.email,
-            name: userData.name,
+            googleId: decoded.sub,
+            email: decoded.email,
+            name: decoded.name,
           }),
         });
+        const data = await response.json();
+        setUser(data.user);
+        setToken(data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem('token', data.token);
       } catch (error) {
         console.error('Error saving user to database:', error);
       }
@@ -69,11 +66,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const logout = () => {
     setUser(null);
+    setToken(null);
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
   };
 
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, token, isLoading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

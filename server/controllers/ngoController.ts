@@ -79,3 +79,25 @@ export const updateNgoProfile = async (req: Request, res: Response) => {
     res.status(500).json({ message: 'Server error' });
   }
 };
+
+export const updateNgoRazorpayCredentials = async (req: Request, res: Response) => {
+  const ngoId = (req as any).user.id;
+  const { razorpay_api_key, razorpay_api_secret } = req.body;
+
+  try {
+    const updatedNgo = await Ngo.findByIdAndUpdate(
+      ngoId,
+      { razorpay_api_key, razorpay_api_secret },
+      { new: true }
+    ).select('-password');
+
+    if (!updatedNgo) {
+      return res.status(404).json({ message: 'Ngo not found' });
+    }
+
+    res.status(200).json(updatedNgo);
+  } catch (error) {
+    console.error('Error updating NGO Razorpay credentials:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};

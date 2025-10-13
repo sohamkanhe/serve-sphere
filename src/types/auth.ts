@@ -9,6 +9,7 @@ export interface User {
 
 export interface AuthContextType {
   user: User | null;
+  token: string | null;
   isLoading: boolean;
   login: (credentialResponse: any) => void;
   logout: () => void;

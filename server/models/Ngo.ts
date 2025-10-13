@@ -15,6 +15,8 @@ export interface INgo extends Document {
   projects?: IProject[];
   profileImage?: string;
   volunteerFormLink?: string;
+  razorpay_api_key?: string;
+  razorpay_api_secret?: string;
 }
 
 const ProjectSchema: Schema = new Schema({
@@ -52,6 +54,12 @@ const NgoSchema: Schema = new Schema({
     type: String,
   },
   volunteerFormLink: {
+    type: String,
+  },
+  razorpay_api_key: {
+    type: String,
+  },
+  razorpay_api_secret: {
     type: String,
   },
 }, {

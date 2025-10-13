@@ -7,6 +7,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import Index from "./pages/Index";
 import NgoDetail from "./pages/NgoDetail";
 import NotFound from "./pages/NotFound";
+import DonationHistory from "./pages/DonationHistory";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/ngo/:id" element={<NgoDetail />} />
+            <Route path="/donations" element={<DonationHistory />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

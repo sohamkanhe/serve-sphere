@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { User, LogOut, Settings, Heart } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
+import { Link } from 'react-router-dom';
 
 const UserProfile: React.FC = () => {
   const { user, logout } = useAuth();
@@ -58,9 +59,11 @@ const UserProfile: React.FC = () => {
           <User className="mr-2 h-4 w-4" />
           <span>Profile</span>
         </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Heart className="mr-2 h-4 w-4" />
-          <span>My Donations</span>
+        <DropdownMenuItem asChild>
+          <Link to="/donations">
+            <Heart className="mr-2 h-4 w-4" />
+            <span>My Donations</span>
+          </Link>
         </DropdownMenuItem>
         <DropdownMenuItem>
           <Settings className="mr-2 h-4 w-4" />

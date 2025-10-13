@@ -6,6 +6,7 @@ import authRoutes from './routes/authRoutes';
 import ngoRoutes from './routes/ngoRoutes';
 import uploadRoutes from './routes/uploadRoutes';
 import publicRoutes from './routes/publicRoutes';
+import razorpayRoutes from './routes/razorpayRoutes';
 import path from 'path';
 
 // Load environment variables
@@ -32,6 +33,8 @@ app.use('/api/upload', uploadRoutes);
 console.log('Upload routes registered');
 app.use('/api/public', publicRoutes);
 console.log('Public routes registered');
+app.use('/api/razorpay', razorpayRoutes);
+console.log('Razorpay routes registered');
 
 // Serve static files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import ImageUpload from '../components/ImageUpload';
 import Project from '../components/Project';
 
@@ -22,12 +23,28 @@ const updateNgoProfile = async (profileData: any) => {
   return data;
 };
 
+const updateNgoRazorpayCredentials = async (credentials: any) => {
+  const { data } = await axios.put('/api/ngo/razorpay', credentials, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem('token')}`,
+    },
+  });
+  return data;
+};
+
 const DashboardPage = () => {
   const queryClient = useQueryClient();
   const { data, isLoading, isError } = useQuery({ queryKey: ['ngoProfile'], queryFn: fetchNgoProfile });
 
-  const mutation = useMutation({
+  const profileMutation = useMutation({
     mutationFn: updateNgoProfile,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['ngoProfile'] });
+    },
+  });
+
+  const razorpayMutation = useMutation({
+    mutationFn: updateNgoRazorpayCredentials,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['ngoProfile'] });
     },
@@ -38,6 +55,8 @@ const DashboardPage = () => {
   const [projects, setProjects] = useState<any[]>([]);
   const [profileImage, setProfileImage] = useState('');
   const [volunteerFormLink, setVolunteerFormLink] = useState('');
+  const [razorpayApiKey, setRazorpayApiKey] = useState('');
+  const [razorpayApiSecret, setRazorpayApiSecret] = useState('');
 
   useEffect(() => {
     if (data) {
@@ -46,12 +65,19 @@ const DashboardPage = () => {
       setProjects(data.projects || []);
       setProfileImage(data.profileImage);
       setVolunteerFormLink(data.volunteerFormLink || '');
+      setRazorpayApiKey(data.razorpay_api_key || '');
+      setRazorpayApiSecret(data.razorpay_api_secret || '');
     }
   }, [data]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleProfileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    mutation.mutate({ name, about, projects, profileImage, volunteerFormLink });
+    profileMutation.mutate({ name, about, projects, profileImage, volunteerFormLink });
+  };
+
+  const handleRazorpaySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    razorpayMutation.mutate({ razorpay_api_key: razorpayApiKey, razorpay_api_secret: razorpayApiSecret });
   };
 
   const handleProfileImageUpload = (filePath: string) => {
@@ -85,7 +111,8 @@ const DashboardPage = () => {
   return (
     <div>
       <h1>NGO Dashboard</h1>
-      <form onSubmit={handleSubmit}>
+      <Link to="/donations">View Donation History</Link>
+      <form onSubmit={handleProfileSubmit}>
         <div>
           <label htmlFor="name">Name</label>
           <input
@@ -133,8 +160,35 @@ const DashboardPage = () => {
           <button type="button" onClick={handleAddProject}>Add Project</button>
         </div>
 
-        <button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? 'Saving...' : 'Save'}
+        <button type="submit" disabled={profileMutation.isPending}>
+          {profileMutation.isPending ? 'Saving...' : 'Save Profile'}
+        </button>
+      </form>
+
+      <hr />
+
+      <h2>Razorpay Credentials</h2>
+      <form onSubmit={handleRazorpaySubmit}>
+        <div>
+          <label htmlFor="razorpayApiKey">Razorpay API Key</label>
+          <input
+            type="text"
+            id="razorpayApiKey"
+            value={razorpayApiKey}
+            onChange={(e) => setRazorpayApiKey(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="razorpayApiSecret">Razorpay API Secret</label>
+          <input
+            type="text"
+            id="razorpayApiSecret"
+            value={razorpayApiSecret}
+            onChange={(e) => setRazorpayApiSecret(e.target.value)}
+          />
+        </div>
+        <button type="submit" disabled={razorpayMutation.isPending}>
+          {razorpayMutation.isPending ? 'Saving...' : 'Save Razorpay Credentials'}
         </button>
       </form>
     </div>
