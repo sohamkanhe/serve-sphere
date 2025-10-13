@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import LoginPage from './pages/Login';
+import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/Dashboard';
 import NgoDonationHistory from './pages/NgoDonationHistory';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

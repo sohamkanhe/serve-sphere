@@ -4,6 +4,10 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ImageUpload from '../components/ImageUpload';
 import Project from '../components/Project';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
 
 const fetchNgoProfile = async () => {
   const { data } = await axios.get('/api/ngo/profile', {
@@ -109,88 +113,115 @@ const DashboardPage = () => {
   }
 
   return (
-    <div>
-      <h1>NGO Dashboard</h1>
-      <Link to="/donations">View Donation History</Link>
-      <form onSubmit={handleProfileSubmit}>
-        <div>
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            id="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="about">About</label>
-          <textarea
-            id="about"
-            value={about}
-            onChange={(e) => setAbout(e.target.value)}
-          />
+    <div className="container mx-auto p-4">
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">NGO Dashboard</h1>
+        <Link to="/donations">
+          <Button>View Donation History</Button>
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-4">
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle>Profile</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleProfileSubmit} className="space-y-4">
+                <div>
+                  <Label htmlFor="name">Name</Label>
+                  <Input
+                    type="text"
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="about">About</Label>
+                  <textarea
+                    id="about"
+                    value={about}
+                    onChange={(e) => setAbout(e.target.value)}
+                    className="w-full p-2 border rounded"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="volunteerFormLink">Volunteer Form Link</Label>
+                  <Input
+                    type="text"
+                    id="volunteerFormLink"
+                    value={volunteerFormLink}
+                    onChange={(e) => setVolunteerFormLink(e.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <Label>Profile Image</Label>
+                  {profileImage && <img src={profileImage} alt="Profile" width="200" className="my-2"/>}
+                  <ImageUpload onUpload={handleProfileImageUpload} />
+                </div>
+
+                <Button type="submit" disabled={profileMutation.isPending}>
+                  {profileMutation.isPending ? 'Saving...' : 'Save Profile'}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle>Razorpay Credentials</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleRazorpaySubmit} className="space-y-4">
+                <div>
+                  <Label htmlFor="razorpayApiKey">Razorpay API Key</Label>
+                  <Input
+                    type="text"
+                    id="razorpayApiKey"
+                    value={razorpayApiKey}
+                    onChange={(e) => setRazorpayApiKey(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="razorpayApiSecret">Razorpay API Secret</Label>
+                  <Input
+                    type="text"
+                    id="razorpayApiSecret"
+                    value={razorpayApiSecret}
+                    onChange={(e) => setRazorpayApiSecret(e.target.value)}
+                  />
+                </div>
+                <Button type="submit" disabled={razorpayMutation.isPending}>
+                  {razorpayMutation.isPending ? 'Saving...' : 'Save Razorpay Credentials'}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
         </div>
 
-        <div>
-          <label htmlFor="volunteerFormLink">Volunteer Form Link</label>
-          <input
-            type="text"
-            id="volunteerFormLink"
-            value={volunteerFormLink}
-            onChange={(e) => setVolunteerFormLink(e.target.value)}
-          />
-        </div>
-
-        <div>
-          <h2>Profile Image</h2>
-          {profileImage && <img src={profileImage} alt="Profile" width="200" />}
-          <ImageUpload onUpload={handleProfileImageUpload} />
-        </div>
-
-        <div>
-          <h2>Projects</h2>
-          {projects.map((project, index) => (
-            <Project
-              key={index}
-              project={project}
-              onProjectChange={(updatedProject) => handleProjectChange(index, updatedProject)}
-              onRemoveProject={() => handleRemoveProject(index)}
-            />
-          ))}
-          <button type="button" onClick={handleAddProject}>Add Project</button>
-        </div>
-
-        <button type="submit" disabled={profileMutation.isPending}>
-          {profileMutation.isPending ? 'Saving...' : 'Save Profile'}
-        </button>
-      </form>
-
-      <hr />
-
-      <h2>Razorpay Credentials</h2>
-      <form onSubmit={handleRazorpaySubmit}>
-        <div>
-          <label htmlFor="razorpayApiKey">Razorpay API Key</label>
-          <input
-            type="text"
-            id="razorpayApiKey"
-            value={razorpayApiKey}
-            onChange={(e) => setRazorpayApiKey(e.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="razorpayApiSecret">Razorpay API Secret</label>
-          <input
-            type="text"
-            id="razorpayApiSecret"
-            value={razorpayApiSecret}
-            onChange={(e) => setRazorpayApiSecret(e.target.value)}
-          />
-        </div>
-        <button type="submit" disabled={razorpayMutation.isPending}>
-          {razorpayMutation.isPending ? 'Saving...' : 'Save Razorpay Credentials'}
-        </button>
-      </form>
+        <Card className="h-fit md:col-span-1">
+          <CardHeader>
+            <CardTitle>Projects</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {projects.map((project, index) => (
+                <Project
+                  key={index}
+                  project={project}
+                  onProjectChange={(updatedProject) => handleProjectChange(index, updatedProject)}
+                  onRemoveProject={() => handleRemoveProject(index)}
+                />
+              ))}
+              <Button type="button" onClick={handleAddProject}>Add Project</Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

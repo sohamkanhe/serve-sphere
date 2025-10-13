@@ -2,6 +2,9 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import DonationChart from '../components/DonationChart';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 
 const NgoDonationHistory = () => {
   const [donations, setDonations] = useState([]);
@@ -32,15 +35,8 @@ const NgoDonationHistory = () => {
   }, []);
 
   const processData = () => {
-    console.log('Processing data...');
-    console.log('Filter type:', filterType);
-    console.log('Selected year:', selectedYear);
-    console.log('Selected month:', selectedMonth);
-    console.log('Selected week:', selectedWeek);
-
     let data = [];
     const filteredDonations = donations.filter(d => new Date(d.createdAt).getFullYear() === selectedYear);
-    console.log('Filtered donations by year:', filteredDonations);
 
     if (filterType === 'year') {
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -51,7 +47,6 @@ const NgoDonationHistory = () => {
       });
     } else if (filterType === 'month') {
       const monthDonations = filteredDonations.filter(d => new Date(d.createdAt).getMonth() === selectedMonth);
-      console.log('Filtered donations by month:', monthDonations);
       data = Array.from({ length: 5 }, (_, i) => ({ name: `Week ${i + 1}`, amount: 0 }));
       monthDonations.forEach((donation: any) => {
         const weekOfMonth = Math.ceil(new Date(donation.createdAt).getDate() / 7);
@@ -59,7 +54,6 @@ const NgoDonationHistory = () => {
       });
     } else if (filterType === 'week') {
       const weekDonations = filteredDonations.filter(d => new Date(d.createdAt).getMonth() === selectedMonth && Math.ceil(new Date(d.createdAt).getDate() / 7) === selectedWeek);
-      console.log('Filtered donations by week:', weekDonations);
       const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       data = days.map(day => ({ name: day, amount: 0 }));
       weekDonations.forEach((donation: any) => {
@@ -67,7 +61,6 @@ const NgoDonationHistory = () => {
         data[dayIndex].amount += donation.amount;
       });
     }
-    console.log('Processed data:', data);
     setChartData(data);
   };
 
@@ -81,38 +74,66 @@ const NgoDonationHistory = () => {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   return (
-    <div>
-      <h1>Donation History</h1>
-      <button onClick={() => setShowChart(!showChart)}>
-        {showChart ? 'Hide' : 'Visualize'}
-      </button>
+    <div className="container mx-auto p-4">
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">Donation History</h1>
+        <Button onClick={() => setShowChart(!showChart)}>
+          {showChart ? 'Hide Chart' : 'Visualize'}
+        </Button>
+      </div>
 
       {showChart && (
-        <div>
-          <select onChange={(e) => setFilterType(e.target.value)} value={filterType}>
-            <option value="year">Year</option>
-            <option value="month">Month</option>
-            <option value="week">Week</option>
-          </select>
+        <Card className="mb-4">
+          <CardHeader>
+            <CardTitle>Donation Visualization</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex gap-4">
+              <Select onValueChange={setFilterType} defaultValue={filterType}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Filter by" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="year">Year</SelectItem>
+                  <SelectItem value="month">Month</SelectItem>
+                  <SelectItem value="week">Week</SelectItem>
+                </SelectContent>
+              </Select>
 
-          <select onChange={(e) => setSelectedYear(Number(e.target.value))} value={selectedYear}>
-            {years.map(year => <option key={year} value={year}>{year}</option>)}
-          </select>
+              <Select onValueChange={(value) => setSelectedYear(Number(value))} defaultValue={String(selectedYear)}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder="Select Year" />
+                </SelectTrigger>
+                <SelectContent>
+                  {years.map(year => <SelectItem key={year} value={String(year)}>{year}</SelectItem>)}
+                </SelectContent>
+              </Select>
 
-          {(filterType === 'month' || filterType === 'week') && (
-            <select onChange={(e) => setSelectedMonth(Number(e.target.value))} value={selectedMonth}>
-              {months.map((month, index) => <option key={month} value={index}>{month}</option>)}
-            </select>
-          )}
+              {(filterType === 'month' || filterType === 'week') && (
+                <Select onValueChange={(value) => setSelectedMonth(Number(value))} defaultValue={String(selectedMonth)}>
+                  <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Select Month" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {months.map((month, index) => <SelectItem key={month} value={String(index)}>{month}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              )}
 
-          {filterType === 'week' && (
-            <select onChange={(e) => setSelectedWeek(Number(e.target.value))} value={selectedWeek}>
-              {[1, 2, 3, 4, 5].map(week => <option key={week} value={week}>{`Week ${week}`}</option>)}
-            </select>
-          )}
-
-          <DonationChart data={chartData} />
-        </div>
+              {filterType === 'week' && (
+                <Select onValueChange={(value) => setSelectedWeek(Number(value))} defaultValue={String(selectedWeek)}>
+                  <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Select Week" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {[1, 2, 3, 4, 5].map(week => <SelectItem key={week} value={String(week)}>{`Week ${week}`}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
+            <DonationChart data={chartData} />
+          </CardContent>
+        </Card>
       )}
 
       {loading ? (
@@ -120,26 +141,30 @@ const NgoDonationHistory = () => {
       ) : donations.length === 0 ? (
         <p>No donations yet.</p>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>User</th>
-              <th>Amount</th>
-              <th>Date</th>
-              <th>Payment ID</th>
-            </tr>
-          </thead>
-          <tbody>
-            {donations.map((donation: any) => (
-              <tr key={donation._id}>
-                <td>{donation.user.name}</td>
-                <td>₹{donation.amount}</td>
-                <td>{new Date(donation.createdAt).toLocaleDateString()}</td>
-                <td>{donation.razorpay_payment_id}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <Card>
+          <CardContent>
+            <table className="w-full">
+              <thead>
+                <tr className="border-b">
+                  <th className="text-left p-2">User</th>
+                  <th className="text-left p-2">Amount</th>
+                  <th className="text-left p-2">Date</th>
+                  <th className="text-left p-2">Payment ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                {donations.map((donation: any) => (
+                  <tr key={donation._id} className="border-b">
+                    <td className="p-2">{donation.user.name}</td>
+                    <td className="p-2">₹{donation.amount}</td>
+                    <td className="p-2">{new Date(donation.createdAt).toLocaleDateString()}</td>
+                    <td className="p-2">{donation.razorpay_payment_id}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
       )}
     </div>
   );
