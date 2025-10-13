@@ -23,33 +23,8 @@ const Header = () => {
               <span className="text-xl font-bold text-foreground">ServeSphere</span>
             </div>
 
-            {/* Navigation - Desktop */}
-            <nav className="hidden md:flex items-center gap-6">
-              <a href="#" className="text-foreground hover:text-primary transition-colors font-medium">
-                Discover NGOs
-              </a>
-              <a href="#" className="text-foreground hover:text-primary transition-colors font-medium">
-                How It Works
-              </a>
-              <a href="#" className="text-foreground hover:text-primary transition-colors font-medium">
-                Impact Stories
-              </a>
-              <a href="#" className="text-foreground hover:text-primary transition-colors font-medium">
-                For NGOs
-              </a>
-            </nav>
-
             {/* Actions */}
             <div className="flex items-center gap-3">
-              {/* Quick Search - Desktop */}
-              <div className="hidden lg:flex relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                <Input 
-                  placeholder="Quick search..."
-                  className="pl-9 w-48 h-9 text-sm"
-                />
-              </div>
-              
               {user ? (
                 <>
                   <Button size="sm" className="bg-gradient-hero border-0">

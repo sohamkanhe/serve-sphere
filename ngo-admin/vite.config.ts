@@ -20,7 +20,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@/lib/utils': path.resolve(__dirname, './src/lib/utils.ts'),
-      '@/components/ui': path.resolve(__dirname, './src/components/ui'),
+      '@/components/ui': path.resolve(__dirname, '../src/components/ui'),
       'recharts': path.resolve(__dirname, '../node_modules/recharts'),
       'react': path.resolve(__dirname, '../node_modules/react'),
       'react-dom': path.resolve(__dirname, '../node_modules/react-dom'),

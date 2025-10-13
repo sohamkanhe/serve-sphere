@@ -60,12 +60,12 @@ export const getNgoProfile = async (req: Request, res: Response) => {
 export const updateNgoProfile = async (req: Request, res: Response) => {
   console.log(req.body);
   const ngoId = (req as any).user.id;
-  const { name, about, projects, profileImage, volunteerFormLink } = req.body;
+  const { name, about, projects, profileImage, volunteerFormLink, cause, location } = req.body;
 
   try {
     const updatedNgo = await Ngo.findByIdAndUpdate(
       ngoId,
-      { name, about, projects, profileImage, volunteerFormLink },
+      { name, about, projects, profileImage, volunteerFormLink, cause, location },
       { new: true }
     ).select('-password');
 
