@@ -31,47 +31,6 @@ const HeroSection = () => {
           Connect, donate, volunteer, and amplify your impact.
         </p>
         
-        {/* Search Bar */}
-        <div className="bg-white/95 backdrop-blur-sm p-6 rounded-2xl shadow-strong max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-4 items-end">
-            <div className="flex-1">
-              <label className="text-sm font-medium text-foreground mb-2 block">
-                What cause do you care about?
-              </label>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
-                <Input 
-                  placeholder="Education, Environment, Health, Poverty..."
-                  className="pl-10 h-12 text-base border-border/50 focus:border-primary"
-                />
-              </div>
-            </div>
-            
-            <div className="w-full md:w-64">
-              <label className="text-sm font-medium text-foreground mb-2 block">
-                Location
-              </label>
-              <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-5 w-5" />
-                <Select>
-                  <SelectTrigger className="pl-10 h-12 border-border/50 focus:border-primary">
-                    <SelectValue placeholder="Anywhere" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="local">Local Area</SelectItem>
-                    <SelectItem value="national">National</SelectItem>
-                    <SelectItem value="international">International</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            
-            <Button size="lg" className="h-12 px-8 bg-gradient-hero border-0 hover:shadow-medium transition-all duration-300 hover:scale-105">
-              Find NGOs
-            </Button>
-          </div>
-        </div>
-        
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 max-w-3xl mx-auto">
           <div className="text-center">
