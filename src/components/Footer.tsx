@@ -39,9 +39,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Support</h4>
             <ul className="space-y-2 text-white/80">
-              <li><a href="#" className="hover:text-white transition-colors">How to Donate</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Volunteer Guide</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">For NGOs</a></li>
+              <li><a href="/how-to-donate" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">How to Donate</a></li>
+              <li><a href="/volunteer-guide" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Volunteer Guide</a></li>
+              <li><a href="/for-ngos" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">For NGOs</a></li>
             </ul>
           </div>
 

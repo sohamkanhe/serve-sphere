@@ -8,6 +8,9 @@ import Index from "./pages/Index";
 import NgoDetail from "./pages/NgoDetail";
 import NotFound from "./pages/NotFound";
 import DonationHistory from "./pages/DonationHistory";
+import HowToDonate from "./pages/HowToDonate";
+import VolunteerGuide from "./pages/VolunteerGuide";
+import ForNgos from "./pages/ForNgos";
 
 const queryClient = new QueryClient();
 
@@ -21,7 +24,10 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/ngo/:id" element={<NgoDetail />} />
-            <Route path="/donations" element={<DonationHistory />} />
+                        <Route path="/donations" element={<DonationHistory />} />
+            <Route path="/how-to-donate" element={<HowToDonate />} />
+            <Route path="/volunteer-guide" element={<VolunteerGuide />} />
+            <Route path="/for-ngos" element={<ForNgos />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
