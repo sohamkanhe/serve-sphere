@@ -1,0 +1,10 @@
+{
+  "type": "commonjs",
+  "scripts": {
+    "seeder": "ts-node seeder.ts",
+    "dev": "ts-node server.ts"
+  },
+  "dependencies": {
+    "razorpay": "^2.9.6"
+  }
+}
